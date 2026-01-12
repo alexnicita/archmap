@@ -1,0 +1,81 @@
+flowchart LR
+    %%{init: {'theme':'base', 'themeVariables': {'fontSize':'16px'}}}%%
+
+    %% System Architecture Diagram
+    %% The Polymarket Agents codebase is a modular system built to enable
+    %% autonomous trading on the Polymarket platform using intelligent agents.
+    %% The architecture is primarily agent-based, supporting multiple components
+    %% for market querying, data preprocessing, and interaction with external
+    %% APIs. Its design favors extensibility and integration with external
+    %% services, leveraging Python's rich ecosystem for both synchronous and
+    %% asynchronous operations.
+    %% Generated: 2026-01-12 17:39
+    %% Architecture Style: agent-based|modular
+
+    %% LEGEND
+    %% Shapes:
+    %%   [Rectangle]: Service/Component
+    %%   ([Rounded]): Frontend/UI
+    %%   [(Cylinder)]: Database/Store
+    %%   {{Hexagon}}: Agent/Worker
+    %%   [/Trapezoid/]: Client/Connector
+    %%   ((Double Circle)): Gateway/Proxy
+    %% Arrows:
+    %%   Solid (-->): Synchronous call
+    %%   Dashed (-.->): Asynchronous/Dependency
+    %%   Thick (==>): Data flow/Integration
+
+    subgraph presentation["Presentation Layer"]
+        comp1["`Documentation
+[Service]`"]
+    end
+
+    subgraph application["Application Layer"]
+        comp2["`Agents
+[Core]`"]
+        comp3["`Connectors
+[Core]`"]
+        comp4["`Utils
+[Module]`"]
+        comp5["`GammaMarketClient
+[Core]`"]
+    end
+
+    subgraph infrastructure["Infrastructure Layer"]
+        comp6["`Test Suite
+[Service]`"]
+        comp7["`Scripts
+[Service]`"]
+    end
+
+    subgraph external["External Services"]
+        comp8("`Polymarket API Integration
+[External]`")
+    end
+
+    %% Relationships
+    %% Synchronous Calls
+    comp2 -->|calls| comp3
+    comp2 -->|Agents interact with| comp8
+    comp3 -->|calls| comp5
+    comp6 -->|Test Suite validates| comp2
+
+    %% Asynchronous / Dependencies
+    comp2 -.->|depends| comp4
+
+    %% Styling
+    classDef presentation fill:#f5f5f5,stroke:#333,stroke-width:2px,color:#000
+    classDef application fill:#e0e0e0,stroke:#333,stroke-width:2px,color:#000
+    classDef domain fill:#bdbdbd,stroke:#333,stroke-width:3px,color:#000
+    classDef infrastructure fill:#9e9e9e,stroke:#333,stroke-width:2px,color:#000
+    classDef external fill:#757575,stroke:#333,stroke-width:2px,color:#fff
+    classDef database fill:#fff9c4,stroke:#f57f17,stroke-width:3px,color:#000
+
+    class comp2 application
+    class comp3 application
+    class comp6 infrastructure
+    class comp4 application
+    class comp8 external
+    class comp1 presentation
+    class comp7 infrastructure
+    class comp5 application
